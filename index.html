@@ -86,7 +86,7 @@
     th { position: sticky; top: 0; background: #fff; font-weight: 600; padding: 10px 8px; border-bottom: 3px solid #ddd; text-align: left; }
     td { padding: 10px 8px; border-bottom: 1px solid #e6e6e6; }
     td:nth-child(n+3), th:nth-child(n+3) { text-align: right; }
-    td.low { color: #b3261e; }
+    td.low, dd.low { color: #b3261e; }
     #tableCard table { font-size: 13px; }
     #tableCard th, #tableCard td { padding: 7px 6px; }
     #tableCard td:nth-child(n+2), #tableCard th:nth-child(n+2) { text-align: right; white-space: nowrap; }
@@ -193,7 +193,36 @@
       body.print-district main { display: none; }
       body.print-district aside { width: 100%; }
       body.print-district #profile { font-size: 12px; }
+      /* Printing a legislative district: only the one-pager report */
+      body.print-report > :not(#report) { display: none !important; }
+      body.print-report #report { display: block; }
     }
+    #report { display: none; font-size: 11px; color: #1a1a1a; }
+    #report * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    #report .rhead { display: flex; align-items: center; gap: 14px; border-bottom: 3px solid #3b758c; padding-bottom: 8px; margin-bottom: 10px; }
+    #report .rhead img { height: 52px; width: auto; }
+    #report h1 { margin: 0; font-size: 20px; font-weight: 600; }
+    #report .rsub { color: #555; margin-top: 2px; }
+    #report .rkpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 10px; }
+    #report .rkpi { background: #f3f6f8; border-left: 3px solid #3b758c; padding: 6px 8px; }
+    #report .rkpi .num { font-size: 24px; font-weight: 600; line-height: 1.15; }
+    #report .rkpi .lbl { font-size: 10px; color: #444; line-height: 1.35; }
+    #report .rrow { display: grid; grid-template-columns: 1.1fr 1fr; gap: 14px; align-items: start; margin-bottom: 6px; }
+    #report .rmap img { width: 100%; display: block; border: 1px solid #ddd; }
+    #report .rkey { font-size: 9px; color: #444; margin-top: 3px; }
+    #report .rkey b { display: block; }
+    #report .rkey div { display: inline-block; margin-right: 8px; }
+    #report .rkey i { display: inline-block; width: 10px; height: 9px; margin-right: 3px; vertical-align: -1px; border: 1px solid #bbb; }
+    #report h2 { margin: 6px 0 4px; font-size: 12px; font-weight: 600; color: #3b758c; text-transform: uppercase; letter-spacing: .03em; }
+    #report table { font-size: 10px; }
+    #report th, #report td { padding: 3px 5px; }
+    #report th { position: static; border-bottom: 2px solid #ddd; }
+    #report thead { display: table-header-group; }
+    #report tr { break-inside: avoid; }
+    #report .ryears td:nth-child(2), #report .ryears th:nth-child(2) { text-align: right; }
+    #report tr.on td { font-weight: 700; background: #f3f7ec; }
+    #report .rnotes { font-size: 9px; color: #444; line-height: 1.5; margin-top: 8px; }
+    @page { margin: 0.5in; }
   </style>
 </head>
 <body>
@@ -264,6 +293,7 @@
     </main>
   </div>
   <div id="tip"></div>
+  <div id="report"></div>
   <script>
     // One-hue teal ramp, light (low) to dark (high); validated for monotone lightness, visible steps and
     // colorblind separation from the no-data gray
@@ -760,7 +790,7 @@
       const el = document.getElementById('profile');
       if (map && map.getLayer('picked')) map.setFilter('picked', ['==', ['get', 'id'], picked ?? -1]);
       const own = picked == null ? [] : rows.filter(r => r.id === picked);
-      if (!own.length) { el.innerHTML = HINT; return; }
+      if (!own.length) { el.innerHTML = legEl.value && legMembers[legEl.value] ? legSummary(legEl.value) : HINT; return; }
       const byYear = Object.fromEntries(own.map(r => [r.year, r])), info = own[own.length - 1];
       const p = { name: info.name, county: info.county, type: info.type, sector: info.sector };
       years.forEach(y => { const r = byYear[y] || {}; p['rate_' + y] = r.rate; p['completed_' + y] = r.completed; p['grads_' + y] = r.grads; });
@@ -929,6 +959,91 @@
       print();
     }
 
+    // ---- Legislative district summary (sidebar) and printable one-pager ----
+    // Totals cover every school district serving the House/Senate district, in the selected school year
+    function legStats(leg) {
+      const members = legMembers[leg], year = yearEl.value, first = years[0];
+      const mine = rows.filter(r => members.has(r.id));
+      const trendRows = years.map(y => ({ y, me: agg(mine.filter(r => r.year === y)), tx: agg(rows.filter(r => r.year === y)) }));
+      const cur = trendRows.find(t => t.y === year), base = trendRows[0];
+      const base0 = Object.fromEntries(mine.filter(r => r.year === first).map(r => [r.id, r.rate]));
+      const list = mine.filter(r => r.year === year).map(r => ({ ...r, gap: gapOf(r), flag: teaFlag(r.id),
+        chg: year === first || r.rate == null || base0[r.id] == null ? null : r.rate - base0[r.id] }))
+        .sort((a, b) => (a.rate == null) - (b.rate == null) || (a.rate - b.rate) || a.name.localeCompare(b.name));
+      const f = [...members].map(id => fsa[id]).filter(Boolean), tot = k => f.reduce((s, r) => s + (r[k] || 0), 0);
+      return { leg, name: legName(leg), year, first, cur, base, trendRows, list, c27: tot('c27'), c27p: tot('c27_prev'),
+        chg: year === first || cur.me.rate == null || base.me.rate == null ? null : cur.me.rate - base.me.rate,
+        txChg: year === first ? null : cur.tx.rate - base.tx.rate };
+    }
+    const fmtPts = v => v == null ? '—' : (v > 0 ? '+' : '') + (v * 100).toFixed(1) + ' pts';
+    const vsTx = (a, b) => { const v = (a - b) * 100; return `${Math.abs(v).toFixed(1)} pts ${v >= 0 ? 'above' : 'below'}`; };
+
+    function legSummary(leg) {
+      const s = legStats(leg), { me, tx } = s.cur;
+      const low = s.list.filter(r => r.rate != null && r.completed > 0 && r.grads >= 30).slice(0, 3);
+      return `<button class="print" type="button" onclick="printLeg()" title="Print a one-page summary of this legislative district or save it as a PDF">Print one-pager</button>` +
+        `<h3>${s.name}</h3><div class="sub">${fmt(s.list.length)} school district${s.list.length === 1 ? '' : 's'} serve this district</div>` +
+        `<h4>FAFSA completion, ${short(s.year)}</h4><div class="cmp">` +
+        [[s.name, me.rate, true], ['Texas', tx.rate]].map(([l, v, isMe]) =>
+          `<div class="lbl${isMe ? ' me' : ''}">${l}</div><div class="track">${v == null ? '' : `<span class="${isMe ? 'me' : ''}" style="width:${Math.min(100, v * 100)}%"></span>`}</div><div class="val">${pct(v)}</div>`).join('') + '</div>' +
+        (me.rate != null ? `<p class="cmpNote">${vsTx(me.rate, tx.rate)} the state.</p>` : '') +
+        `<dl><dt>Graduates</dt><dd>${fmt(me.g)}</dd><dt>Graduates without a FAFSA</dt><dd>${fmt(me.g - me.c)}</dd>` +
+        (s.chg != null ? `<dt>Change since ${short(s.first)}</dt><dd>${fmtPts(s.chg)}</dd>` : '') +
+        (fsaMeta && s.c27 ? `<dt>Class of 2027 FAFSAs so far</dt><dd>${fmt(s.c27)} ${pctChange(s.c27, s.c27p)}</dd>` : '') + '</dl>' +
+        (low.length ? `<h4>Lowest completion (30+ graduates)</h4><dl>${low.map(r => `<dt>${r.name}</dt><dd class="${r.rate < 0.4 ? 'low' : ''}">${pct(r.rate)}</dd>`).join('')}</dl>` : '') +
+        `<p class="hint">Click a district on the map or in the table to see its profile. The one-pager lists every school district serving ${s.name}.</p>`;
+    }
+
+    function legReport(leg, mapImg) {
+      const s = legStats(leg), { me, tx } = s.cur, as = fsaMeta ? asOfShort(fsaMeta.as_of) : '';
+      const kpi = (num, lbl) => `<div class="rkpi"><div class="num">${num}</div><div class="lbl">${lbl}</div></div>`;
+      const anyFlag = s.list.some(r => r.flag);
+      const today = new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+      return `<div class="rhead"><img src="logo.png" alt="Every Texan" /><div><h1>FAFSA Completion in Texas ${s.name}</h1>` +
+        `<div class="rsub">${short(s.year)} school year · ${fmt(s.list.length)} school districts serving the district · Every Texan FAFSA Completion Tracker · ${today}</div></div></div>` +
+        `<div class="rkpis">` +
+        kpi(pct(me.rate), `of ${fmt(me.g)} graduates completed a FAFSA in ${short(s.year)}${me.rate != null ? `, ${vsTx(me.rate, tx.rate)} Texas (${pct(tx.rate)})` : ''}`) +
+        kpi(fmt(me.g - me.c), 'graduates did not complete a FAFSA') +
+        (s.chg != null ? kpi(fmtPts(s.chg), `change since ${short(s.first)} (Texas: ${fmtPts(s.txChg)})`) : kpi('—', 'change since ' + short(s.first))) +
+        (fsaMeta ? kpi(fmt(s.c27), `Class of 2027 FAFSAs through ${as}, ${pctChange(s.c27, s.c27p).replace(/<[^>]+>/g, '') || 'n/a'} vs. the class of 2026 a year earlier`) : '') +
+        `</div><div class="rrow">` +
+        (mapImg ? `<div class="rmap"><img src="${mapImg}" alt="Map of school districts serving ${s.name}" /><div class="rkey">${document.getElementById('legKey').innerHTML}</div></div>` : '<div></div>') +
+        `<div><h2>Completion rate by school year</h2><table class="ryears"><thead><tr><th>School year</th><th>${s.name}</th><th>Texas</th><th>Completed (${s.name.replace(/ District/, "")})</th><th>Graduates</th></tr></thead><tbody>` +
+        s.trendRows.map(t => `<tr class="${t.y === s.year ? 'on' : ''}"><td>${short(t.y)}</td><td>${pct(t.me.rate)}</td><td>${pct(t.tx.rate)}</td><td>${fmt(t.me.c)}</td><td>${fmt(t.me.g)}</td></tr>`).join('') +
+        `</tbody></table></div></div>` +
+        `<h2>School districts serving ${s.name}, ${short(s.year)} (lowest rate first)</h2>` +
+        `<table class="rdist"><thead><tr><th>District</th><th>County</th><th>Rate</th><th>Completed</th><th>Grads</th><th>No FAFSA</th><th>Change since ${short(s.first)}</th>${fsaMeta ? `<th>Class of 2027 so far</th>` : ''}</tr></thead><tbody>` +
+        s.list.map(r => `<tr><td>${r.name}${r.flag ? ' †' : ''}</td><td>${r.county}</td><td class="${r.rate != null && r.rate < 0.4 ? 'low' : ''}">${pct(r.rate)}</td><td>${fmt(r.completed)}</td><td>${fmt(r.grads)}</td><td>${fmt(r.gap)}</td>` +
+          `<td>${r.chg == null ? '—' : (r.chg > 0 ? '+' : '') + (r.chg * 100).toFixed(1)}</td>${fsaMeta ? `<td>${fmt(fsa[r.id]?.c27)}</td>` : ''}</tr>`).join('') +
+        `</tbody></table>` +
+        `<p class="rnotes">Source: Texas Education Agency FAFSA completion reports and Federal Student Aid FAFSA Completion by High School data${as ? ` (through ${fsaMeta.as_of})` : ''}; legislative boundaries from U.S. Census Bureau TIGER/Line. ` +
+        `A school district is counted when its overlap with ${s.name} is at least 5% of either one’s land area, or it is the school district’s largest overlap, so totals include whole school districts, some of which extend beyond ${s.name}. ` +
+        `Charter districts have no boundaries and are not included. Completion rate = FAFSAs completed ÷ graduates; “—” means TEA suppressed a count under 10, and those districts are left out of totals. Rates under 40% are red. ` +
+        (anyFlag ? `† TEA’s 2024–25 completions are under half of Federal Student Aid’s count for the same class, which suggests a reporting error. ` : '') +
+        `Explore every district: ${location.origin + location.pathname}. Questions: data@everytexan.org</p>`;
+    }
+
+    // Snapshot the map framed on the district, fill the hidden report, print it, then put the page back
+    function printLeg() {
+      const leg = legEl.value, rep = document.getElementById('report');
+      if (!leg) return;
+      const go = img => {
+        rep.innerHTML = legReport(leg, img);
+        document.body.classList.add('print-report');
+        const done = () => { document.body.classList.remove('print-report'); rep.innerHTML = ''; removeEventListener('afterprint', done); };
+        addEventListener('afterprint', done);
+        const logo = rep.querySelector('img');  // let the logo load before the print dialog snapshots the page
+        logo.complete ? print() : (logo.onload = logo.onerror = () => print());
+      };
+      if (!map || !legBounds[leg]) { go(null); return; }
+      let fired = false;
+      const snap = () => { if (fired) return; fired = true; let img = null; try { img = map.getCanvas().toDataURL('image/png'); } catch (e) {} go(img); };
+      map.once('idle', snap);
+      map.fitBounds(legBounds[leg], { padding: 30, maxZoom: 10, animate: false });
+      map.triggerRepaint();
+      setTimeout(snap, 4000);  // fallback if tiles never finish loading
+    }
+
     // Federal Student Aid: https://studentaid.gov/data-center/student/application-volume/fafsa-completion-high-school
     const pctChange = (a, b) => a == null || !b ? '' : (() => { const v = (a - b) / b * 100; return `<span class="${v >= 0 ? 'up' : 'down'}">${v >= 0 ? '+' : ''}${v.toFixed(1)}%</span>`; })();
     const asOfShort = s => s ? s.replace(/,\s*\d{4}$/, '') : '';
@@ -950,12 +1065,16 @@
     }
 
     // Flags TEA 2024–25 counts under half of FSA's for the same class
+    function teaFlag(id) {
+      const f = fsa[id], tea = rows.find(r => r.id === id && r.year === '2024-2025');
+      return !!(f && tea && tea.completed != null && f.c25 >= 30 && tea.completed < 0.5 * f.c25);
+    }
     function fsaProfile(id) {
       const f = fsa[id];
       if (!f || !fsaMeta) return '';
       const tea = rows.find(r => r.id === id && r.year === '2024-2025');
       const bin = v => v && /\d/.test(v) ? v.replace(/-/, '–') + '%' : '—';
-      const flag = tea && tea.completed != null && f.c25 >= 30 && tea.completed < 0.5 * f.c25
+      const flag = teaFlag(id)
         ? `<p class="flag"><b>Check this district’s TEA data.</b> TEA reports ${fmt(tea.completed)} FAFSA completions for 2024–25, but Federal Student Aid counts ${fmt(f.c25)} for the same graduating class. The TEA figure, and the completion rate based on it, may be a reporting error.</p>` : '';
       return `<h4>Federal Student Aid counts (through ${asOfShort(fsaMeta.as_of)} each year)</h4>` +
         `<table><thead><tr><th>Class of</th><th>Completed</th><th title="FSA's estimated completion rate, in 5-point bins">FSA est. rate</th></tr></thead><tbody>` +
