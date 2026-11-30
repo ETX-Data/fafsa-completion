@@ -13,17 +13,19 @@
   <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
   <style>
     * { box-sizing: border-box; }
-    body { margin: 0; font-family: "Avenir Next", "Segoe UI", Helvetica, Arial, sans-serif; color: #1a1a1a; background: #ececec; }
+    body { margin: 0; font-family: "Avenir Next", "Segoe UI", Helvetica, Arial, sans-serif; color: #1a1a1a; background: #F6F1E7; }
     header { background: #fff; padding: 14px 16px; border-bottom: 1px solid #ddd; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; }
-    #share { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 13px; }
-    #share span { color: #555; }
-    #share a, #share button { font: inherit; font-size: 13px; padding: 4px 10px; border: 1px solid #1D5F80; border-radius: 999px; background: #fff; color: #1D5F80; text-decoration: none; cursor: pointer; }
-    #share a:hover, #share button:hover, #share a:focus-visible, #share button:focus-visible { background: #1D5F80; color: #fff; }
+    #share { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 13px; }
+    #share .updated { color: #744F28; background: #F8EFE1; padding: 4px 10px; border-radius: 999px; }
+    #share a { font-size: 13px; font-weight: 600; padding: 5px 14px; border-radius: 999px; background: #1D5F80; color: #fff; text-decoration: none; }
+    #share a:hover, #share a:focus-visible { background: #154760; }
+    body.embed #share a { display: none; }
     @media print { #share { display: none; } }
     h1 { margin: 0; font-size: 30px; font-weight: 400; }
     .brand { display: flex; align-items: center; gap: 14px; }
     .brand img { height: 72px; width: auto; display: block; }
-    h2 { margin: 0 0 8px; font-size: 18px; font-weight: 500; }
+    h2 { margin: 0 0 8px; padding-left: 8px; border-left: 3px solid #F2A900; font-size: 17px; font-weight: 600; line-height: 1.3; }
+    h2 .yr { font-weight: 400; color: #777; font-size: 14px; margin-left: 4px; }
     .wrap { display: grid; grid-template-columns: 340px 1fr; gap: 10px; padding: 10px 0 10px 0; }
     aside { background: #fff; align-self: start; border-radius: 16px; overflow: hidden; }
     .filter { display: block; padding: 12px 10px; border-bottom: 1px solid #ddd; }
@@ -64,14 +66,23 @@
     main { display: grid; gap: 10px; min-width: 0; padding-right: 10px; align-self: start; align-content: start; }
     .card { background: #fff; padding: 10px; min-width: 0; border-radius: 16px; }
     #mapCard { padding: 0; overflow: hidden; }
-    #mapCard h2 { padding: 12px 10px 6px; margin: 0; }
+    #mapCard h2 { margin: 12px 10px 6px; }
     #map { height: 420px; }
     .legend { position: absolute; top: 10px; right: 10px; background: #fff; padding: 8px 10px; border-radius: 10px; font-size: 12px; box-shadow: 0 1px 4px rgba(0,0,0,.2); z-index: 2; }
     .legend b { display: block; margin-bottom: 4px; }
     .legend i { display: inline-block; width: 14px; height: 12px; margin-right: 6px; vertical-align: -2px; border: 1px solid #bbb; }
     .lower { display: grid; grid-template-columns: 1fr 1fr 1.3fr; grid-template-rows: 200px 200px auto auto auto; gap: 10px; }
-    .kpi { display: flex; flex-direction: column; align-items: center; justify-content: space-between; text-align: center; font-size: 19px; }
-    .kpi .big { font-size: 78px; font-weight: 600; line-height: 1; }
+    .kpi { display: flex; flex-direction: column; justify-content: center; gap: 4px; padding: 14px 16px; font-size: 14px; color: #444; }
+    .kpi .eyebrow { font-size: 12px; font-weight: 600; letter-spacing: .05em; text-transform: uppercase; color: #744F28; }
+    .kpi .row { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 10px; }
+    .kpi .big { font-size: 56px; font-weight: 600; line-height: 1.05; }
+    .kpi .delta { font-size: 13px; color: #555; }
+    .kpi .bar { position: relative; height: 10px; background: #EBE3D5; border-radius: 5px; margin: 6px 0 2px; }
+    .kpi .bar.marked { margin-bottom: 18px; }
+    .kpi .mark { position: absolute; top: -4px; width: 2px; height: 18px; margin-left: -1px; background: #F2A900; }
+    .kpi .mark b { position: absolute; top: 19px; left: 1px; transform: translateX(-50%); font-size: 11px; font-weight: 600; color: #744F28; white-space: nowrap; }
+    .kpi .bar span { display: block; height: 100%; background: #1D5F80; border-radius: 5px; transition: width .3s; }
+    .kpi .bar.low span { background: #B5461F; }
     #kpiLow .big { color: #B5461F; }
     #kpiRate .big { color: #1D5F80; }
     .sideHead { background: #1D5F80; color: #fff; padding: 11px 12px; font-size: 15px; font-weight: 600; letter-spacing: .02em; border-bottom: 3px solid #F2A900; }
@@ -85,6 +96,7 @@
     #tableCard { grid-column: 3; grid-row: 1 / 6; display: flex; flex-direction: column; }
     #tableCard .scroll { max-height: 900px; }
     .scroll { overflow: auto; flex: 1; max-height: 560px; }
+    table, .kpi, #fsaCard .num, #profile dd, #profile .pbars .val, #profile .cmp .val { font-variant-numeric: tabular-nums; }
     table { width: 100%; border-collapse: collapse; font-size: 15px; }
     th { position: sticky; top: 0; background: #fff; font-weight: 600; padding: 10px 8px; border-bottom: 3px solid #ddd; text-align: left; }
     td { padding: 10px 8px; border-bottom: 1px solid #e6e6e6; }
@@ -93,6 +105,11 @@
     #tableCard table { font-size: 13px; }
     #tableCard th, #tableCard td { padding: 7px 6px; }
     #tableCard td:nth-child(n+2), #tableCard th:nth-child(n+2) { text-align: right; white-space: nowrap; }
+    .rbar { display: flex; align-items: center; justify-content: flex-end; gap: 5px; }
+    .rbar i { position: relative; flex: 0 0 32px; height: 7px; background: #f1f1f1; border-radius: 4px; }
+    .rbar i b { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 4px; background: #1D5F80; }
+    td.low .rbar i b { background: #B5461F; }
+    .rbar i::after { content: ''; position: absolute; left: 50%; top: -2px; width: 1px; height: 11px; background: #999; }
     #tableCard td small { display: block; color: #777; font-size: 11px; }
     #tableCard th button { all: unset; cursor: pointer; }
     #tableCard th button:focus-visible { outline: 2px solid #DC582A; }
@@ -104,7 +121,7 @@
     .tools button { font: inherit; font-size: 13px; padding: 4px 10px; border: 1px solid #1D5F80; border-radius: 4px; background: #fff; color: #1D5F80; cursor: pointer; }
     .tools button:hover { background: #1D5F80; color: #fff; }
     .tnote { font-size: 11px; color: #777; margin: 6px 0 0; }
-    #kpiGap { font-size: 14px; color: #B5461F; }
+    #kpiGap { font-size: 13px; color: #B5461F; }
     .legend select { font: inherit; font-size: 12px; margin-top: 2px; width: 100%; }
     .legend .legShow { margin-top: 8px; padding-top: 6px; border-top: 1px solid #eee; }
     #profile .legs { color: #555; margin: -8px 0 12px; font-size: 13px; }
@@ -119,12 +136,14 @@
     #tbody tr { cursor: pointer; }
     #tbody tr:hover td { background: #F8EFE1; }
     #tbody tr.on td { background: #EBE3D5; font-weight: 600; }
-    .tag { display: inline-block; margin-left: 6px; padding: 1px 5px; border-radius: 3px; background: #B5461F; color: #fff; font-size: 10px; font-weight: 600; letter-spacing: .03em; vertical-align: 2px; }
+    .tag { display: inline-block; margin-left: 6px; padding: 0 6px; border: 1px solid #C9B79C; border-radius: 999px; background: #fff; color: #744F28; font-size: 10px; font-weight: 500; line-height: 1.5; vertical-align: 1px; }
     .note { grid-column: 1 / 3; font-size: 11px; font-weight: 600; line-height: 1.7; }
     .search { position: relative; padding: 12px 10px; border-bottom: 1px solid #ddd; }
     .search span { display: block; font-size: 16px; }
-    .search input { width: 100%; margin-top: 6px; padding: 7px 9px; font: inherit; font-size: 14px; border: 1px solid #ccc; border-radius: 4px; }
-    .search input:focus { outline: 2px solid #DC582A; outline-offset: -1px; border-color: #DC582A; }
+    .search { background: #F8EFE1; }
+    .search span { font-weight: 600; }
+    .search input { width: 100%; margin-top: 8px; padding: 10px 12px; font: inherit; font-size: 15px; border: 1px solid #C9B79C; border-radius: 8px; background: #fff; }
+    .search input:focus { outline: 2px solid #1D5F80; outline-offset: 0; border-color: #1D5F80; }
     .search ul { position: absolute; left: 10px; right: 10px; top: 100%; margin: -10px 0 0; padding: 0; list-style: none; background: #fff; border: 1px solid #ccc; box-shadow: 0 4px 10px rgba(0,0,0,.15); z-index: 20; max-height: 320px; overflow-y: auto; }
     .search li { padding: 7px 9px; font-size: 14px; cursor: pointer; }
     .search li small { color: #777; margin-left: 4px; }
@@ -231,7 +250,7 @@
 </head>
 <body>
   <header><div class="brand"><a href="https://everytexan.org" target="_blank" rel="noopener"><img src="logo.png" alt="Every Texan" /></a><h1>Every Texan FAFSA Completion Tracker</h1></div>
-    <nav id="share" aria-label="Share this page"><span>Share:</span><a data-s="x" target="_blank" rel="noopener">X</a><a data-s="bluesky" target="_blank" rel="noopener">Bluesky</a><a data-s="facebook" target="_blank" rel="noopener">Facebook</a><a data-s="linkedin" target="_blank" rel="noopener">LinkedIn</a><a data-s="email">Email</a><button type="button" id="shareCopy">Copy link</button></nav></header>
+    <div id="share"><span class="updated">Data updated July 2026</span><a href="#shareCard">Share ↓</a></div></header>
   <div class="wrap">
     <aside>
       <div class="sideHead">Find &amp; filter the data</div>
@@ -245,22 +264,22 @@
     </aside>
     <main>
       <section class="card" id="mapCard">
-        <h2>FAFSA Completion &amp; Snapshot Data</h2>
+        <h2>FAFSA completion and snapshot data</h2>
         <div style="position:relative"><div id="map" role="region" aria-label="Map of Texas school districts colored by FAFSA completion. The district table below lists the same data."></div><div class="legend" id="legend"></div></div>
       </section>
       <div class="lower">
-        <div class="card kpi" id="kpiRate"><div id="kpiOf"></div><div class="big" id="kpiPct"></div><div><div id="kpiWhere"></div><div id="kpiGap"></div></div></div>
-        <div class="card chart"><h2>FAFSA Completion by School Year</h2><div class="key" id="yearKey"></div><div id="yearChart"></div></div>
+        <div class="card kpi" id="kpiRate"><div class="eyebrow" id="kpiEyebrow"></div><div class="row"><span class="big" id="kpiPct"></span><span class="delta" id="kpiDelta"></span></div><div class="bar" id="kpiBarWrap"><span id="kpiBar"></span><i class="mark" id="kpiMark" hidden><b></b></i></div><div id="kpiOf"></div><div id="kpiGap"></div></div>
+        <div class="card chart"><h2>FAFSA completion by school year</h2><div class="key" id="yearKey"></div><div id="yearChart"></div></div>
         <div class="card" id="tableCard">
           <h2 id="tableTitle">Districts</h2>
           <div class="tools"><label><input type="checkbox" id="big" checked /> Only districts with 30+ graduates</label><button type="button" id="csv" title="Download the districts in this table as a CSV file">Download CSV</button></div>
           <div class="scroll"><table><thead><tr id="thead"></tr></thead><tbody id="tbody"></tbody></table></div>
           <p class="tnote" id="tnote"></p>
         </div>
-        <div class="card kpi" id="kpiLow"><div></div><div class="big" id="lowCount"></div><div id="lowLabel">districts below 50% completion</div></div>
+        <div class="card kpi" id="kpiLow"><div class="eyebrow">Below 50% completion</div><div class="row"><span class="big" id="lowCount"></span><span class="delta" id="lowDelta"></span></div><div class="bar low" aria-hidden="true"><span id="lowBar"></span></div><div id="lowLabel"></div></div>
         <div class="card chart"><h2 id="typeTitle"></h2><div id="typeChart"></div></div>
         <div class="card" id="scatterCard"><h2 id="scatterTitle"></h2><p class="sub">Each dot is a district in the table. Districts above the dashed trend line complete more FAFSAs than is typical for their share of economically disadvantaged students. Click a dot for details.</p><div id="scatter"></div></div>
-        <div class="card" id="fsaCard"><h2 id="fsaTitle">Latest FAFSA completions (Federal Student Aid)</h2><p class="sub" id="fsaSub"></p><div class="stats" id="fsaStats"></div></div>
+        <div class="card" id="fsaCard"><h2 id="fsaTitle">Latest FAFSA completions</h2><p class="sub" id="fsaSub"></p><div class="stats" id="fsaStats"></div></div>
         <div class="card note">Source: Texas Education Agency FAFSA completion reports (2022–23 through 2024–25) and Texas Academic Performance Reports; Texas House and Senate boundaries from U.S. Census Bureau TIGER/Line 2026; classes of 2026 and 2027 from Federal Student Aid’s <a href="https://studentaid.gov/data-center/student/application-volume/fafsa-completion-high-school" target="_blank" rel="noopener">FAFSA Completion by High School</a> data. District counts under 10 are suppressed by TEA and shown as no data. Charter districts appear in charts and tables but not on the map, as they have no attendance boundaries. Updated July 2026. Contact: <a href="mailto:data@everytexan.org">data@everytexan.org</a>
           <details><summary>How these numbers are calculated</summary><ul>
             <li>Completion rate = FAFSAs completed ÷ graduates, added up across districts. District-years where TEA suppressed the completion count are left out of both.</li>
@@ -508,7 +527,6 @@
       return `${pct(st.rate)} of Texas high school graduates completed the FAFSA in ${short(y)}. That left ${fmt(st.g - st.c)} graduates without one. Look up any district with the Every Texan FAFSA Completion Tracker.${tag}`;
     }
     function flash(b, msg) { const t = b.dataset.label ||= b.querySelector("span")?.textContent ?? b.textContent; (b.querySelector("span") || b).textContent = msg; setTimeout(() => (b.querySelector("span") || b).textContent = t, 2000); }
-    document.getElementById("shareCopy").onclick = async () => { await navigator.clipboard.writeText(shareLinks()); flash(document.getElementById("shareCopy"), "Link copied"); };
     document.getElementById("shareLinkBtn").onclick = async () => { await navigator.clipboard.writeText(shareLinks()); flash(document.getElementById("shareLinkBtn"), "Copied!"); };
     document.getElementById("postCopy").onclick = async () => { await navigator.clipboard.writeText(document.getElementById("postText").value); flash(document.getElementById("postCopy"), "Copied!"); };
     document.getElementById("postText").addEventListener("input", e => e.target.dataset.edited = "1");
@@ -707,14 +725,40 @@
       const yr = sel.filter(r => r.year === year);
       const { c, g, rate } = agg(yr);
       drawLegend();
-      document.getElementById('kpiOf').textContent = `${fmt(c)} of ${fmt(g)} graduates`;
-      document.getElementById('kpiPct').textContent = pct(rate);
       const where = [county && `${county} County`, esc != null && `ESC Region ${esc}`, leg && legName(leg)].filter(Boolean).join(', ');
-      document.getElementById('kpiWhere').textContent = 'completed a FAFSA ' + (leg ? `in school districts serving ${where}` : where ? `in ${where}` : 'statewide') +
-        (sector === 'Charter' ? ' (charters)' : sector ? ' (traditional ISDs)' : '');
+      const prevYear = years[years.indexOf(year) - 1], prev = prevYear ? sel.filter(r => r.year === prevYear) : null;
+      // Change vs. the prior school year, in points (rates) or districts (counts); "worse" is red for both
+      const delta = (now, before, unit, goodUp) => {
+        if (now == null || before == null) return '';
+        const d = now - before, txt = unit === 'pts' ? Math.abs(d * 100).toFixed(1) + ' pts' : fmt(Math.abs(d));
+        if (unit === 'pts' ? Math.abs(d) < 0.0005 : d === 0) return `No change vs. ${short(prevYear)}`;
+        return `<span class="${(d > 0) === goodUp ? 'up' : 'down'}">${d > 0 ? '▲' : '▼'} ${txt}</span> vs. ${short(prevYear)}`;
+      };
+      document.getElementById('kpiEyebrow').textContent = `${where ? (leg ? 'Districts serving ' : '') + where : 'Statewide'}${sector === 'Charter' ? ' charters' : sector ? ' ISDs' : ''} · ${short(year)}`;
+      document.getElementById('kpiPct').textContent = pct(rate);
+      document.getElementById('kpiDelta').innerHTML = prev ? delta(rate, agg(prev).rate, 'pts', true) : '';
+      document.getElementById('kpiBar').style.width = rate == null ? 0 : Math.min(100, rate * 100) + '%';
+      // Statewide marker, only when a geography narrows the view; matches the District Type filter so it compares like with like
+      const tx = (county || members || esc != null) ? agg(rows.filter(r => r.year === year && (!sector || r.sector === sector))).rate : null;
+      const mark = document.getElementById('kpiMark'), wrap = document.getElementById('kpiBarWrap');
+      mark.hidden = tx == null; wrap.classList.toggle('marked', tx != null);
+      if (tx != null) {
+        const x = Math.min(100, tx * 100);
+        mark.style.left = x + '%';
+        const lbl = mark.querySelector('b');
+        lbl.textContent = `${sector === 'Charter' ? 'Texas charters' : sector ? 'Texas ISDs' : 'Texas'} ${pct(tx)}`;
+        lbl.style.transform = x > 80 ? 'translateX(-100%)' : x < 20 ? 'none' : 'translateX(-50%)';
+      }
+      wrap.setAttribute('role', 'img');
+      wrap.setAttribute('aria-label', `Completion rate ${pct(rate)}` + (tx != null ? `, compared with ${pct(tx)} for Texas` : ''));
+      document.getElementById('kpiOf').textContent = g ? `${fmt(c)} of ${fmt(g)} graduates completed a FAFSA` : 'No graduates with reported data';
       document.getElementById('kpiGap').textContent = g ? `${fmt(g - c)} graduates did not complete one` : '';
-      document.getElementById('lowCount').textContent = yr.filter(r => r.rate != null && r.rate < 0.5 && r.completed > 0).length;
-      document.getElementById('lowLabel').textContent = (sector === 'Charter' ? 'charter districts' : 'districts') + ' below 50% completion';
+      const lowOf = list => list.filter(r => r.rate != null && r.rate < 0.5 && r.completed > 0).length;
+      const low = lowOf(yr), withData = yr.filter(r => r.rate != null && r.completed > 0).length;
+      document.getElementById('lowCount').textContent = fmt(low);
+      document.getElementById('lowDelta').innerHTML = prev ? delta(low, lowOf(prev), 'n', false) : '';
+      document.getElementById('lowBar').style.width = withData ? low / withData * 100 + '%' : 0;
+      document.getElementById('lowLabel').textContent = `of ${fmt(withData)} ${sector === 'Charter' ? 'charter districts' : 'districts'} with data (${withData ? Math.round(low / withData * 100) : 0}%)`;
       profile();
       yearChart(sel);
       typeChart(yr, year);
@@ -762,15 +806,15 @@
         if (a[k] == null || b[k] == null) return (a[k] == null) - (b[k] == null);  // blanks always last
         return d * (a[k] - b[k]) || a.name.localeCompare(b.name);
       });
-      document.getElementById('tableTitle').textContent = `Districts, ${short(year)} (${fmt(tableRows.length)})`;
+      document.getElementById('tableTitle').innerHTML = `Districts <span class="yr">${short(year)} · ${fmt(tableRows.length)} shown</span>`;
       document.getElementById('thead').innerHTML = TCOLS.map(([key, label, , t]) =>
         `<th data-k="${key}" title="${t}" aria-sort="${key === k ? (d > 0 ? 'ascending' : 'descending') : 'none'}"><button type="button">${label}</button></th>`).join('');
       const chg = v => v == null ? '—' : (v > 0 ? '+' : '') + (v * 100).toFixed(1);
-      document.getElementById('tbody').innerHTML = tableRows.map(r => `<tr data-id="${r.id}" tabindex="0" aria-label="${r.name}: ${pct(r.rate)} completion. Press Enter for details."><td>${r.name}${r.sector === 'Charter' ? '<span class="tag">CHARTER</span>' : ''}<small>${r.county} County</small></td>` +
-        `<td class="${r.rate < 0.4 ? 'low' : ''}">${pct(r.rate)}</td><td>${fmt(r.grads)}</td><td>${fmt(r.gap)}</td>` +
+      document.getElementById('tbody').innerHTML = tableRows.map(r => `<tr data-id="${r.id}" tabindex="0" aria-label="${r.name}: ${pct(r.rate)} completion. Press Enter for details."><td>${r.name}${r.sector === 'Charter' ? '<span class="tag">Charter</span>' : ''}<small>${r.county} County</small></td>` +
+        `<td class="rate ${r.rate < 0.4 ? 'low' : ''}"><span class="rbar">${r.rate == null ? '' : `<i><b style="width:${Math.min(100, r.rate * 100)}%"></b></i>`}${pct(r.rate)}</span></td><td>${fmt(r.grads)}</td><td>${fmt(r.gap)}</td>` +
         `<td class="${r.chg > 0 ? 'up' : r.chg < 0 ? 'down' : ''}">${chg(r.chg)}</td></tr>`).join('')
         || '<tr><td colspan="5">No districts match.</td></tr>';
-      document.getElementById('tnote').textContent = 'Click a column to sort. Rates under 40% are red. “—” means TEA suppressed the count (under 10).' +
+      document.getElementById('tnote').textContent = 'Click a column to sort. Rates under 40% are red; the tick on each bar marks 50%. “—” means TEA suppressed the count (under 10).' +
         (zero ? ` ${zero} district${zero > 1 ? 's' : ''} reporting zero completions ${zero > 1 ? 'are' : 'is'} left out.` : '') +
         (legEl.value ? ' Charter districts have no boundaries, so they are not counted in House or Senate districts.' : '');
       markRow();
@@ -891,7 +935,7 @@
     }
 
     function typeChart(yr, year) {
-      document.getElementById('typeTitle').textContent = `FAFSA completion rate by community type, ${short(year)}`;
+      document.getElementById('typeTitle').innerHTML = `Completion rate by community type <span class="yr">${short(year)}</span>`;
       const el = document.getElementById('typeChart'), groups = {};
       yr.filter(r => r.type && r.completed != null && r.grads != null).forEach(r => { const g = groups[r.type] ||= { c: 0, g: 0 }; g.c += r.completed; g.g += r.grads; });
       const data = Object.entries(groups).filter(([, v]) => v.g).map(([k, v]) => ({ k, v: v.c / v.g * 100, c: v.c, g: v.g })).sort((a, b) => a.v - b.v);
@@ -928,7 +972,7 @@
 
     function scatter(year) {
       const el = document.getElementById('scatter');
-      document.getElementById('scatterTitle').textContent = `FAFSA completion vs. economically disadvantaged students, ${short(year)}`;
+      document.getElementById('scatterTitle').innerHTML = `Completion vs. economically disadvantaged students <span class="yr">${short(year)}</span>`;
       const pts = tableRows.map(r => ({ r, x: econOf(r.id), y: r.rate })).filter(p => p.x != null && p.y != null);
       trend = fitTrend(tableRows);
       if (!pts.length) { el.innerHTML = '<p class="key">No data for this selection.</p>'; return; }
@@ -945,7 +989,7 @@
         const me = r.id === picked, exp = trend ? trend.at(x) : null;
         const tipHtml = `<b>${r.name}</b><br>${r.county} County<br>FAFSA completion: <b>${pct(y)}</b><br>Economically disadvantaged: ${x}%` +
           (exp != null ? `<br>${Math.abs((y - exp) * 100).toFixed(1)} pts ${y >= exp ? 'above' : 'below'} the trend line` : '');
-        s += `<circle data-id="${r.id}" cx="${sx(x)}" cy="${sy(Math.min(1, y))}" r="${me ? 6 : 4}" fill="${SECTOR_COLORS[r.sector === 'Charter' ? 'Charter' : 'Traditional ISD']}" fill-opacity="${me || r.sector === 'Charter' ? 1 : 0.7}" stroke="${me ? '#1a1a1a' : '#fff'}" stroke-width="${me ? 2.5 : 1}" data-tip="${tipHtml.replace(/"/g, '&quot;')}"/>`;
+        s += `<circle data-id="${r.id}" cx="${sx(x)}" cy="${sy(Math.min(1, y))}" r="${me ? 8 : 4}" fill="${me ? '#1D5F80' : SECTOR_COLORS[r.sector === 'Charter' ? 'Charter' : 'Traditional ISD']}" fill-opacity="${me ? 1 : 0.6}" stroke="${me ? '#F2A900' : '#fff'}" stroke-width="${me ? 3 : 0.75}" data-tip="${tipHtml.replace(/"/g, '&quot;')}"/>`;
       });
       if (trend) {
         const y0 = trend.at(0), y1 = trend.at(100);
@@ -1063,7 +1107,7 @@
       const ids = filtered ? [...new Set(sel.map(r => r.id))] : Object.keys(fsa);
       const list = ids.map(id => fsa[id]).filter(Boolean), tot = k => list.reduce((s, r) => s + (r[k] || 0), 0);
       const c26 = tot('c26'), c25 = tot('c25'), c27 = tot('c27'), c27p = tot('c27_prev');
-      document.getElementById('fsaTitle').textContent = `Latest FAFSA completions (Federal Student Aid): ${place}`;
+      document.getElementById('fsaTitle').innerHTML = `Latest FAFSA completions <span class="yr">Federal Student Aid · ${place}</span>`;
       document.getElementById('fsaSub').innerHTML = `<b>TEA data above ends with the 2024–25 school year.</b> Federal Student Aid publishes FAFSA counts more often, so this card shows the classes of 2026 and 2027; it does not change with the School Year filter. ` +
         `Counts are FAFSAs completed by seniors at ${filtered ? `the ${fmt(list.length)} public school districts in this selection` : 'Texas public high schools'}, processed through ${fsaMeta.as_of}. ` +
         `These are counts, not rates: FSA does not publish graduate counts, and its numbers differ somewhat from TEA’s. Schools with fewer than 5 are suppressed.`;
