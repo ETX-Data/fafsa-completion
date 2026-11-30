@@ -17,15 +17,15 @@
     header { background: #fff; padding: 14px 16px; border-bottom: 1px solid #ddd; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; }
     #share { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 13px; }
     #share span { color: #555; }
-    #share a, #share button { font: inherit; font-size: 13px; padding: 4px 10px; border: 1px solid #3b758c; border-radius: 999px; background: #fff; color: #3b758c; text-decoration: none; cursor: pointer; }
-    #share a:hover, #share button:hover, #share a:focus-visible, #share button:focus-visible { background: #3b758c; color: #fff; }
+    #share a, #share button { font: inherit; font-size: 13px; padding: 4px 10px; border: 1px solid #1D5F80; border-radius: 999px; background: #fff; color: #1D5F80; text-decoration: none; cursor: pointer; }
+    #share a:hover, #share button:hover, #share a:focus-visible, #share button:focus-visible { background: #1D5F80; color: #fff; }
     @media print { #share { display: none; } }
     h1 { margin: 0; font-size: 30px; font-weight: 400; }
     .brand { display: flex; align-items: center; gap: 14px; }
     .brand img { height: 72px; width: auto; display: block; }
     h2 { margin: 0 0 8px; font-size: 18px; font-weight: 500; }
     .wrap { display: grid; grid-template-columns: 340px 1fr; gap: 10px; padding: 10px 0 10px 0; }
-    aside { background: #fff; align-self: start; }
+    aside { background: #fff; align-self: start; border-radius: 16px; overflow: hidden; }
     .filter { display: block; padding: 12px 10px; border-bottom: 1px solid #ddd; }
     .filter span { display: block; font-size: 16px; }
     .filter select { width: 100%; margin-top: 4px; border: 0; padding: 2px 0; font: inherit; font-size: 14px; color: #555; background: transparent; cursor: pointer; }
@@ -37,44 +37,47 @@
     #profile table { font-size: 13px; margin-bottom: 14px; }
     #profile td, #profile th { padding: 6px 4px; }
     #profile th { position: static; border-bottom: 2px solid #ddd; }
-    #profile tr.on td { font-weight: 700; background: #f3f7ec; }
+    #profile tr.on td { font-weight: 700; background: #F8EFE1; }
     #profile dl { display: grid; grid-template-columns: 1fr auto; gap: 6px 10px; margin: 0 0 12px; }
     #profile dt { color: #555; }
     #profile dd { margin: 0; text-align: right; font-weight: 600; }
     #profile details { border-top: 1px solid #ddd; }
     #profile summary { cursor: pointer; padding: 10px 0; font-weight: 600; font-size: 15px; }
-    #profile h4 { margin: 4px 0 6px; font-size: 13px; color: #3b758c; text-transform: uppercase; letter-spacing: .03em; }
+    #profile h4 { margin: 4px 0 6px; padding-left: 7px; border-left: 4px solid #F2A900; font-size: 13px; color: #744F28; text-transform: uppercase; letter-spacing: .03em; }
     #profile .staar { display: grid; grid-template-columns: 112px 1fr; gap: 5px 8px; align-items: center; font-size: 13px; margin-bottom: 12px; }
     #profile .staar .bar { display: flex; height: 14px; border-radius: 3px; overflow: hidden; background: #f4f4f4; cursor: default; }
     #profile .staar .bar span { height: 100%; }
     #profile .staar .bar span + span { box-shadow: inset 1px 0 0 #fff; }
-    #profile .src { margin: 4px 0 10px; padding: 7px 9px; background: #f3f6f8; border-left: 3px solid #3b758c; font-size: 12px; color: #444; line-height: 1.45; }
+    #profile .src { margin: 4px 0 10px; padding: 7px 9px; background: #F8EFE1; border-left: 3px solid #F2A900; font-size: 12px; color: #444; line-height: 1.45; }
     #profile .na { color: #999; font-size: 12px; }
     #profile .staarKey { font-size: 11px; color: #444; margin: 0 0 8px; line-height: 1.7; }
     #profile .staarKey i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin: 0 4px 0 0; vertical-align: -1px; }
     #profile .pbars { display: grid; grid-template-columns: minmax(0, 132px) 1fr 44px; gap: 5px 8px; align-items: center; font-size: 13px; margin: 0 0 12px; }
     #profile .pbars .lbl { color: #555; }
     #profile .pbars .track { height: 12px; background: #f1f1f1; border-radius: 3px; overflow: hidden; }
-    #profile .pbars .track span { display: block; height: 100%; background: #74a2b3; border-radius: 3px; }
+    #profile .pbars .track span { display: block; height: 100%; background: #DC582A; border-radius: 3px; }
     #profile .pbars .val { text-align: right; font-weight: 600; }
     #profile .stack { display: flex; height: 16px; border-radius: 3px; overflow: hidden; background: #f1f1f1; margin: 2px 0 6px; cursor: default; }
     #profile .stack span { height: 100%; }
     #profile .stack span + span { box-shadow: inset 1px 0 0 #fff; }
     #profile .staarKey em { font-style: normal; margin-right: 10px; white-space: nowrap; }
     main { display: grid; gap: 10px; min-width: 0; padding-right: 10px; align-self: start; align-content: start; }
-    .card { background: #fff; padding: 10px; min-width: 0; }
-    #mapCard { padding: 0; }
+    .card { background: #fff; padding: 10px; min-width: 0; border-radius: 16px; }
+    #mapCard { padding: 0; overflow: hidden; }
     #mapCard h2 { padding: 12px 10px 6px; margin: 0; }
     #map { height: 420px; }
-    .link { padding: 10px; font-weight: 600; font-size: 18px; }
-    .link a { color: #0b63ce; text-decoration: none; }
-    .legend { position: absolute; top: 10px; right: 10px; background: #fff; padding: 8px 10px; font-size: 12px; box-shadow: 0 1px 4px rgba(0,0,0,.2); z-index: 2; }
+    .legend { position: absolute; top: 10px; right: 10px; background: #fff; padding: 8px 10px; border-radius: 10px; font-size: 12px; box-shadow: 0 1px 4px rgba(0,0,0,.2); z-index: 2; }
     .legend b { display: block; margin-bottom: 4px; }
     .legend i { display: inline-block; width: 14px; height: 12px; margin-right: 6px; vertical-align: -2px; border: 1px solid #bbb; }
     .lower { display: grid; grid-template-columns: 1fr 1fr 1.3fr; grid-template-rows: 200px 200px auto auto auto; gap: 10px; }
     .kpi { display: flex; flex-direction: column; align-items: center; justify-content: space-between; text-align: center; font-size: 19px; }
     .kpi .big { font-size: 78px; font-weight: 600; line-height: 1; }
-    #kpiLow .big { color: #b3261e; }
+    #kpiLow .big { color: #B5461F; }
+    #kpiRate .big { color: #1D5F80; }
+    .sideHead { background: #1D5F80; color: #fff; padding: 11px 12px; font-size: 15px; font-weight: 600; letter-spacing: .02em; border-bottom: 3px solid #F2A900; }
+    .ico { width: 17px; height: 17px; margin-right: 7px; vertical-align: -3px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .filter { transition: background .15s; }
+    .filter.active { background: #F8EFE1; box-shadow: inset 5px 0 0 #1D5F80; }  /* filter narrowing the data */
     .chart svg { width: 100%; display: block; }
     .chart text { font-size: 11px; fill: #444; }
     .key { font-size: 12px; color: #444; }
@@ -86,22 +89,22 @@
     th { position: sticky; top: 0; background: #fff; font-weight: 600; padding: 10px 8px; border-bottom: 3px solid #ddd; text-align: left; }
     td { padding: 10px 8px; border-bottom: 1px solid #e6e6e6; }
     td:nth-child(n+3), th:nth-child(n+3) { text-align: right; }
-    td.low, dd.low { color: #b3261e; }
+    td.low, dd.low { color: #B5461F; }
     #tableCard table { font-size: 13px; }
     #tableCard th, #tableCard td { padding: 7px 6px; }
     #tableCard td:nth-child(n+2), #tableCard th:nth-child(n+2) { text-align: right; white-space: nowrap; }
     #tableCard td small { display: block; color: #777; font-size: 11px; }
     #tableCard th button { all: unset; cursor: pointer; }
-    #tableCard th button:focus-visible { outline: 2px solid #74a2b3; }
+    #tableCard th button:focus-visible { outline: 2px solid #DC582A; }
     #tableCard th button::after { content: ' ↕'; color: #bbb; font-size: 11px; }
-    #tableCard th[aria-sort="ascending"] button::after { content: ' ▲'; color: #3b758c; }
-    #tableCard th[aria-sort="descending"] button::after { content: ' ▼'; color: #3b758c; }
-    td.up { color: #2f6b1f; } td.down { color: #b3261e; }
+    #tableCard th[aria-sort="ascending"] button::after { content: ' ▲'; color: #1D5F80; }
+    #tableCard th[aria-sort="descending"] button::after { content: ' ▼'; color: #1D5F80; }
+    td.up { color: #2f6b1f; } td.down { color: #B5461F; }
     .tools { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 13px; margin: -2px 0 6px; }
-    .tools button { font: inherit; font-size: 13px; padding: 4px 10px; border: 1px solid #3b758c; border-radius: 4px; background: #fff; color: #3b758c; cursor: pointer; }
-    .tools button:hover { background: #3b758c; color: #fff; }
+    .tools button { font: inherit; font-size: 13px; padding: 4px 10px; border: 1px solid #1D5F80; border-radius: 4px; background: #fff; color: #1D5F80; cursor: pointer; }
+    .tools button:hover { background: #1D5F80; color: #fff; }
     .tnote { font-size: 11px; color: #777; margin: 6px 0 0; }
-    #kpiGap { font-size: 14px; color: #b3261e; }
+    #kpiGap { font-size: 14px; color: #B5461F; }
     .legend select { font: inherit; font-size: 12px; margin-top: 2px; width: 100%; }
     .legend .legShow { margin-top: 8px; padding-top: 6px; border-top: 1px solid #eee; }
     #profile .legs { color: #555; margin: -8px 0 12px; font-size: 13px; }
@@ -109,53 +112,54 @@
     #profile .cmp .lbl { color: #555; }
     #profile .cmp .lbl.me { color: #1a1a1a; font-weight: 600; }
     #profile .cmp .track { position: relative; height: 12px; background: #f1f1f1; border-radius: 3px; overflow: hidden; }
-    #profile .cmp .track span { display: block; height: 100%; background: #b9cfd8; border-radius: 3px; }
-    #profile .cmp .track span.me { background: #3b758c; }
+    #profile .cmp .track span { display: block; height: 100%; background: #F2A900; border-radius: 3px; }
+    #profile .cmp .track span.me { background: #1D5F80; }
     #profile .cmp .val { text-align: right; font-weight: 600; }
     #profile .cmpNote { font-size: 12px; color: #444; margin: 0 0 14px; }
     #tbody tr { cursor: pointer; }
-    #tbody tr:hover td { background: #f3f7ec; }
-    #tbody tr.on td { background: #e4eed6; font-weight: 600; }
-    .tag { display: inline-block; margin-left: 6px; padding: 1px 5px; border-radius: 3px; background: #4e6b1a; color: #fff; font-size: 10px; font-weight: 600; letter-spacing: .03em; vertical-align: 2px; }
+    #tbody tr:hover td { background: #F8EFE1; }
+    #tbody tr.on td { background: #EBE3D5; font-weight: 600; }
+    .tag { display: inline-block; margin-left: 6px; padding: 1px 5px; border-radius: 3px; background: #B5461F; color: #fff; font-size: 10px; font-weight: 600; letter-spacing: .03em; vertical-align: 2px; }
     .note { grid-column: 1 / 3; font-size: 11px; font-weight: 600; line-height: 1.7; }
     .search { position: relative; padding: 12px 10px; border-bottom: 1px solid #ddd; }
     .search span { display: block; font-size: 16px; }
     .search input { width: 100%; margin-top: 6px; padding: 7px 9px; font: inherit; font-size: 14px; border: 1px solid #ccc; border-radius: 4px; }
-    .search input:focus { outline: 2px solid #74a2b3; outline-offset: -1px; border-color: #74a2b3; }
+    .search input:focus { outline: 2px solid #DC582A; outline-offset: -1px; border-color: #DC582A; }
     .search ul { position: absolute; left: 10px; right: 10px; top: 100%; margin: -10px 0 0; padding: 0; list-style: none; background: #fff; border: 1px solid #ccc; box-shadow: 0 4px 10px rgba(0,0,0,.15); z-index: 20; max-height: 320px; overflow-y: auto; }
     .search li { padding: 7px 9px; font-size: 14px; cursor: pointer; }
     .search li small { color: #777; margin-left: 4px; }
-    .search li.on, .search li:hover { background: #f3f7ec; }
+    .search li.on, .search li:hover { background: #F8EFE1; }
     .search li.none { color: #777; cursor: default; background: none; }
     .search li.geo { border-top: 1px solid #eee; color: #0b63ce; }
     .search li.geo:first-child { border-top: 0; }
     .search .msg { margin: 6px 0 0; font-size: 12px; color: #777; }
-    .search .msg.err { color: #b3261e; }
+    .search .msg.err { color: #B5461F; }
     .maplibregl-ctrl-group button.ctl svg { display: block; margin: auto; }
     #tip { position: fixed; pointer-events: none; background: #fff; border: 1px solid #ccc; box-shadow: 0 2px 8px rgba(0,0,0,.2); padding: 6px 9px; font-size: 13px; line-height: 1.45; display: none; z-index: 10; max-width: 280px; }
     #scatterCard, #fsaCard { grid-column: 1 / 3; }
     #fsaCard .sub { font-size: 12px; color: #555; margin: -4px 0 10px; line-height: 1.5; }
     #fsaCard .stats { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    #fsaCard .stat { background: #f3f6f8; border-left: 3px solid #3b758c; padding: 8px 10px; }
+    #fsaCard .stat { background: #F8EFE1; border-left: 4px solid #F2A900; padding: 8px 10px; }
+    #fsaCard .stat + .stat { border-left-color: #F2955E; }
     #fsaCard .stat .lbl { font-size: 13px; color: #444; }
     #fsaCard .stat .num { font-size: 34px; font-weight: 600; line-height: 1.15; }
     #fsaCard .stat .vs { font-size: 13px; color: #444; }
-    .up { color: #2f6b1f; } .down { color: #b3261e; }
-    #profile .flag { margin: 6px 0 10px; padding: 7px 9px; background: #fdf1ee; border-left: 3px solid #b3261e; font-size: 12px; line-height: 1.45; }
+    .up { color: #2f6b1f; } .down { color: #B5461F; }
+    #profile .flag { margin: 6px 0 10px; padding: 7px 9px; background: #fdf1ee; border-left: 3px solid #B5461F; font-size: 12px; line-height: 1.45; }
     #scatterCard .sub { font-size: 12px; color: #555; margin: -4px 0 6px; }
     #scatter svg { width: 100%; display: block; }
     #scatter text { font-size: 11px; fill: #444; }
     #scatter circle { cursor: pointer; }
-    #tbody tr:focus-visible td { outline: 2px solid #3b758c; outline-offset: -2px; }
+    #tbody tr:focus-visible td { outline: 2px solid #1D5F80; outline-offset: -2px; }
     .legend .mode { margin-bottom: 8px; padding-bottom: 6px; border-bottom: 1px solid #eee; }
     .legend .mode select { margin: 0; }
     .legend .hint { color: #777; max-width: 150px; }
     .note details { margin-top: 6px; font-weight: 400; }
     .note summary { cursor: pointer; font-weight: 600; }
     .note ul { margin: 4px 0 0; padding-left: 18px; }
-    #profile .print { float: right; margin: 2px 6px 0 0; font: inherit; font-size: 12px; padding: 2px 8px; border: 1px solid #3b758c; border-radius: 4px; background: #fff; color: #3b758c; cursor: pointer; }
-    #profile .print:hover { background: #3b758c; color: #fff; }
-    #shareCard { grid-column: 1 / -1; padding: 14px 16px; border-top: 3px solid #3b758c; }
+    #profile .print { float: right; margin: 2px 6px 0 0; font: inherit; font-size: 12px; padding: 2px 8px; border: 1px solid #1D5F80; border-radius: 4px; background: #fff; color: #1D5F80; cursor: pointer; }
+    #profile .print:hover { background: #1D5F80; color: #fff; }
+    #shareCard { grid-column: 1 / -1; padding: 14px 16px; }
     #shareCard .sub { font-size: 13px; color: #555; margin: -2px 0 12px; }
     #shareCard .shareGrid { display: grid; grid-template-columns: auto 1fr; gap: 20px; align-items: start; }
     #shareCard .socials { display: flex; flex-wrap: wrap; gap: 14px; }
@@ -163,15 +167,15 @@
     #shareCard .socials svg { box-sizing: border-box; width: 46px; height: 46px; padding: 12px; border-radius: 50%; background: var(--c); color: #fff; fill: #fff; transition: transform .12s, box-shadow .12s; }
     #shareCard .socials svg[fill="none"] { fill: none; }
     #shareCard .socials a:hover svg, #shareCard .socials button:hover svg { transform: translateY(-2px); box-shadow: 0 3px 8px rgba(0,0,0,.25); }
-    #shareCard .socials a:focus-visible svg, #shareCard .socials button:focus-visible svg { outline: 3px solid #74a2b3; outline-offset: 2px; }
+    #shareCard .socials a:focus-visible svg, #shareCard .socials button:focus-visible svg { outline: 3px solid #DC582A; outline-offset: 2px; }
     #shareCard .post label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 4px; }
     #shareCard .post small { font-weight: 400; color: #777; }
     #shareCard textarea { box-sizing: border-box; width: 100%; padding: 7px 9px; font: inherit; font-size: 13px; line-height: 1.45; border: 1px solid #ccc; border-radius: 4px; resize: vertical; }
-    #shareCard .post button { margin-top: 6px; font: inherit; font-size: 13px; padding: 4px 12px; border: 1px solid #3b758c; border-radius: 4px; background: #3b758c; color: #fff; cursor: pointer; }
-    #shareCard .post button:hover { background: #2d5d70; }
+    #shareCard .post button { margin-top: 6px; font: inherit; font-size: 13px; padding: 4px 12px; border: 1px solid #1D5F80; border-radius: 4px; background: #1D5F80; color: #fff; cursor: pointer; }
+    #shareCard .post button:hover { background: #154760; }
     body.embed #shareCard { display: none; }
-    /* ?embed=1: no page header or ArcGIS link, for iframes in blog posts */
-    body.embed header, body.embed .link { display: none; }
+    /* ?embed=1: no page header, for iframes in blog posts */
+    body.embed header { display: none; }
     body.embed .wrap { padding-top: 0; }
     @media (max-width: 1100px) {
       .wrap { grid-template-columns: 1fr; padding: 10px; }
@@ -183,7 +187,7 @@
     }
     @media print {
       body { background: #fff; }
-      .search, .filter, .maplibregl-ctrl, .tools button, #profile .close, #profile .print, #tip { display: none !important; }
+      .sideHead, .search, .filter, .maplibregl-ctrl, .tools button, #profile .close, #profile .print, #tip { display: none !important; }
       .wrap { display: block; padding: 0; }
       aside, main, .card { break-inside: avoid; }
       .scroll { max-height: none; overflow: visible; }
@@ -199,12 +203,12 @@
     }
     #report { display: none; font-size: 11px; color: #1a1a1a; }
     #report * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-    #report .rhead { display: flex; align-items: center; gap: 14px; border-bottom: 3px solid #3b758c; padding-bottom: 8px; margin-bottom: 10px; }
+    #report .rhead { display: flex; align-items: center; gap: 14px; border-bottom: 3px solid #1D5F80; padding-bottom: 8px; margin-bottom: 10px; }
     #report .rhead img { height: 52px; width: auto; }
     #report h1 { margin: 0; font-size: 20px; font-weight: 600; }
     #report .rsub { color: #555; margin-top: 2px; }
     #report .rkpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 10px; }
-    #report .rkpi { background: #f3f6f8; border-left: 3px solid #3b758c; padding: 6px 8px; }
+    #report .rkpi { background: #F8EFE1; border-left: 3px solid #1D5F80; padding: 6px 8px; }
     #report .rkpi .num { font-size: 24px; font-weight: 600; line-height: 1.15; }
     #report .rkpi .lbl { font-size: 10px; color: #444; line-height: 1.35; }
     #report .rrow { display: grid; grid-template-columns: 1.1fr 1fr; gap: 14px; align-items: start; margin-bottom: 6px; }
@@ -213,14 +217,14 @@
     #report .rkey b { display: block; }
     #report .rkey div { display: inline-block; margin-right: 8px; }
     #report .rkey i { display: inline-block; width: 10px; height: 9px; margin-right: 3px; vertical-align: -1px; border: 1px solid #bbb; }
-    #report h2 { margin: 6px 0 4px; font-size: 12px; font-weight: 600; color: #3b758c; text-transform: uppercase; letter-spacing: .03em; }
+    #report h2 { margin: 6px 0 4px; font-size: 12px; font-weight: 600; color: #1D5F80; text-transform: uppercase; letter-spacing: .03em; }
     #report table { font-size: 10px; }
     #report th, #report td { padding: 3px 5px; }
     #report th { position: static; border-bottom: 2px solid #ddd; }
     #report thead { display: table-header-group; }
     #report tr { break-inside: avoid; }
     #report .ryears td:nth-child(2), #report .ryears th:nth-child(2) { text-align: right; }
-    #report tr.on td { font-weight: 700; background: #f3f7ec; }
+    #report tr.on td { font-weight: 700; background: #F8EFE1; }
     #report .rnotes { font-size: 9px; color: #444; line-height: 1.5; margin-top: 8px; }
     @page { margin: 0.5in; }
   </style>
@@ -230,19 +234,19 @@
     <nav id="share" aria-label="Share this page"><span>Share:</span><a data-s="x" target="_blank" rel="noopener">X</a><a data-s="bluesky" target="_blank" rel="noopener">Bluesky</a><a data-s="facebook" target="_blank" rel="noopener">Facebook</a><a data-s="linkedin" target="_blank" rel="noopener">LinkedIn</a><a data-s="email">Email</a><button type="button" id="shareCopy">Copy link</button></nav></header>
   <div class="wrap">
     <aside>
-      <div class="search"><label for="q"><span>Find a District or Address</span></label><input id="q" type="search" placeholder="District name, address, city, or ZIP…" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="qList" /><ul id="qList" role="listbox" hidden></ul><p class="msg" id="qMsg" hidden></p></div>
-      <label class="filter"><span>County Name</span><select id="county"><option value="">No category selected</option></select></label>
-      <label class="filter"><span>Texas House or Senate District</span><select id="leg"><option value="">All of Texas</option></select></label>
-      <label class="filter"><span>Education Service Center Region</span><select id="esc"><option value="">All regions</option></select></label>
-      <label class="filter"><span>School Year</span><select id="year"></select></label>
-      <label class="filter"><span>District Type</span><select id="sector"><option value="">All districts</option><option>Traditional ISD</option><option>Charter</option></select></label>
+      <div class="sideHead">Find &amp; filter the data</div>
+      <div class="search"><label for="q"><span><svg class="ico" style="color:#1F7EA8" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>Find a District or Address</span></label><input id="q" type="search" placeholder="District name, address, city, or ZIP…" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="qList" /><ul id="qList" role="listbox" hidden></ul><p class="msg" id="qMsg" hidden></p></div>
+      <label class="filter"><span><svg class="ico" style="color:#3F9C9A" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>County Name</span><select id="county"><option value="">No category selected</option></select></label>
+      <label class="filter"><span><svg class="ico" style="color:#DC582A" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18M5 21v-9M9.7 21v-9M14.3 21v-9M19 21v-9M3 12h18L12 4z"/></svg>Texas House or Senate District</span><select id="leg"><option value="">All of Texas</option></select></label>
+      <label class="filter"><span><svg class="ico" style="color:#F2A900" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V9l8-5 8 5v12M9 21v-6h6v6"/></svg>Education Service Center Region</span><select id="esc"><option value="">All regions</option></select></label>
+      <label class="filter"><span><svg class="ico" style="color:#B5461F" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>School Year</span><select id="year"></select></label>
+      <label class="filter"><span><svg class="ico" style="color:#744F28" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg>District Type</span><select id="sector"><option value="">All districts</option><option>Traditional ISD</option><option>Charter</option></select></label>
       <div id="profile"></div>
     </aside>
     <main>
       <section class="card" id="mapCard">
         <h2>FAFSA Completion &amp; Snapshot Data</h2>
         <div style="position:relative"><div id="map" role="region" aria-label="Map of Texas school districts colored by FAFSA completion. The district table below lists the same data."></div><div class="legend" id="legend"></div></div>
-        <div class="link">Explore the full map here: <a href="https://arcg.is/001z0P" target="_blank" rel="noopener">https://arcg.is/001z0P</a></div>
       </section>
       <div class="lower">
         <div class="card kpi" id="kpiRate"><div id="kpiOf"></div><div class="big" id="kpiPct"></div><div><div id="kpiWhere"></div><div id="kpiGap"></div></div></div>
@@ -278,8 +282,8 @@
               <a data-s="bluesky" target="_blank" rel="noopener" style="--c:#1185fe" aria-label="Share on Bluesky"><svg viewBox="0 0 24 24"><path d="M12 10.8C10.91 8.69 7.95 4.75 5.2 2.8 2.57.94 1.56 1.27.9 1.57.14 1.91 0 3.08 0 3.77c0 .69.38 5.65.62 6.48.82 2.74 3.71 3.66 6.38 3.36-3.91.58-7.39 2-2.83 7.08 5.01 5.19 6.87-1.11 7.83-4.31.95 3.2 2.05 9.27 7.73 4.31 4.27-4.31 1.17-6.5-2.74-7.08 2.67.3 5.57-.62 6.38-3.36.25-.83.62-5.79.62-6.48 0-.69-.14-1.86-.9-2.2-.66-.3-1.66-.62-4.3 1.24C16.05 4.75 13.09 8.69 12 10.8Z"/></svg><span>Bluesky</span></a>
               <a data-s="facebook" target="_blank" rel="noopener" style="--c:#0866ff" aria-label="Share on Facebook"><svg viewBox="0 0 24 24"><path d="M9.1 23.69v-7.98H6.63v-3.67H9.1v-1.58c0-4.09 1.85-5.98 5.86-5.98.4 0 .96.04 1.47.1.39.04.77.1 1.14.2v3.32a8.6 8.6 0 0 0-1.39-.05c-.7 0-1.26.1-1.67.31-.29.15-.52.36-.68.62-.26.42-.37 1-.37 1.75v1.3h3.92l-.67 3.67h-3.25v8.24C19.4 23.24 24 18.18 24 12.04 24 5.42 18.63.04 12 .04S0 5.42 0 12.04c0 5.63 3.87 10.35 9.1 11.65Z"/></svg><span>Facebook</span></a>
               <a data-s="linkedin" target="_blank" rel="noopener" style="--c:#0a66c2" aria-label="Share on LinkedIn"><svg viewBox="0 0 24 24"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.13 1.45-2.13 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13Zm1.78 13.02H3.56V9h3.56v11.45ZM22.23 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg><span>LinkedIn</span></a>
-              <a data-s="email" style="--c:#3b758c" aria-label="Share by email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m3 6 9 7 9-7"/></svg><span>Email</span></a>
-              <button type="button" id="shareLinkBtn" style="--c:#3b758c" aria-label="Copy link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.07 0l3-3a5 5 0 0 0-7.07-7.07l-1.5 1.5"/><path d="M14 11a5 5 0 0 0-7.07 0l-3 3a5 5 0 0 0 7.07 7.07l1.5-1.5"/></svg><span>Copy link</span></button>
+              <a data-s="email" style="--c:#1D5F80" aria-label="Share by email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m3 6 9 7 9-7"/></svg><span>Email</span></a>
+              <button type="button" id="shareLinkBtn" style="--c:#1D5F80" aria-label="Copy link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.07 0l3-3a5 5 0 0 0-7.07-7.07l-1.5 1.5"/><path d="M14 11a5 5 0 0 0-7.07 0l-3 3a5 5 0 0 0 7.07 7.07l1.5-1.5"/></svg><span>Copy link</span></button>
               <button type="button" id="shareNative" style="--c:#555" aria-label="More ways to share" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg><span>More…</span></button>
             </div>
             <div class="post">
@@ -295,12 +299,13 @@
   <div id="tip"></div>
   <div id="report"></div>
   <script>
-    // One-hue teal ramp, light (low) to dark (high); validated for monotone lightness, visible steps and
-    // colorblind separation from the no-data gray
-    const COLORS = ['#8fb8c7', '#5f95a9', '#356f86', '#173f50'];
-    const NODATA = '#e4e4e4';
-    // Diverging ramp for change in points: red arm (losses), neutral gray midpoint, teal arm (gains)
-    const CHG_COLORS = ['#b8553a', '#e3a790', '#ececea', '#8fb8c7', '#2f6f86'];
+    // Every Texan green-to-blue ramp (light green > brand green > teal > deep blue), light (low) to dark (high); validated for monotone lightness,
+    // visible steps and deutan/protan/tritan separation (min ΔE 15) from each other and from the dark brand-gray no-data color
+    const COLORS = ['#D4DC9C', '#86BC8A', '#3F9C9A', '#1D5F80'];
+    const NODATA = '#6C6861';
+    const BLANK = '#E4E1DC';  // change map on the baseline year, where there is nothing to compare yet
+    // Diverging ramp for change in points: brand-orange arm (losses), cream midpoint, brand-blue arm (gains); orange/blue stays separable for all color-vision types
+    const CHG_COLORS = ['#B5461F', '#F2955E', '#F8EFE1', '#8CCDEA', '#1F7EA8'];
     const CHG_BREAKS = [-0.10, -0.03, 0.03, 0.10];
     const ESC_NAMES = { 1: 'Edinburg', 2: 'Corpus Christi', 3: 'Victoria', 4: 'Houston', 5: 'Beaumont', 6: 'Huntsville', 7: 'Kilgore', 8: 'Mount Pleasant', 9: 'Wichita Falls', 10: 'Richardson',
       11: 'Fort Worth', 12: 'Waco', 13: 'Austin', 14: 'Abilene', 15: 'San Angelo', 16: 'Amarillo', 17: 'Lubbock', 18: 'Midland', 19: 'El Paso', 20: 'San Antonio' };
@@ -308,7 +313,8 @@
     const econOf = id => { const v = profiles[id]?.stu_pct_economically_disadvantaged; return v == null || v === '' || v < 0 ? null : +v; };
     const embed = new URLSearchParams(location.search).get('embed') === '1';
     if (embed) document.body.classList.add('embed');
-    const SECTOR_COLORS = { 'Traditional ISD': '#86b04a', 'Charter': '#4e6b1a' };
+    const SECTOR_COLORS = { 'Traditional ISD': '#3F9C9A', 'Charter': '#B0BF63' };  // teal vs brand green: ΔE 40+ under all color-vision types
+    const PICK = '#DC582A';  // selected-district highlight: brand orange (with a white casing), distinct from the green/blue fills
     const fmt = n => n == null ? '—' : Math.round(n).toLocaleString('en-US');
     const pct = r => r == null ? '—' : (r * 100).toFixed(1) + '%';
     const short = y => y.slice(0, 4) + '–' + y.slice(-2);
@@ -365,8 +371,8 @@
           ['exp_pct_prekindergarten', 'Pre-K', 'p'], ['exp_pct_un_allocated', 'Unallocated', 'p']], 'bars']]]
     ];
     const STAAR = [['all_subjects', 'All subjects'], ['ela_reading', 'ELA/reading'], ['mathematics', 'Math'], ['science', 'Science'], ['social_studies', 'Social studies'], ...RACES, ['economically_disadvantaged', 'Econ. disadvantaged']];
-    const STAAR_LEVELS = [['Masters', '#3b758c'], ['Meets', '#74a2b3'], ['Approaches', '#d9c79f'], ['Did not meet', '#e4e4e4']];
-    const STACK_COLORS = ['#3b758c', '#74a2b3', '#d9c79f'];
+    const STAAR_LEVELS = [['Masters', '#1D5F80'], ['Meets', '#3F9C9A'], ['Approaches', '#B0BF63'], ['Did not meet', '#E4E1DC']];
+    const STACK_COLORS = ['#1D5F80', '#3F9C9A', '#B0BF63'];
     const show = (v, f) => {
       if (v == null || v === '') return '—';
       if (f === 't') return v;
@@ -595,7 +601,7 @@
       if (!hit) { setMsg(`No Texas location found for “${text}”. Try adding a city or ZIP.`, true); return; }
       const lng = +hit.lon, lat = +hit.lat, id = districtAt(lng, lat);
       const label = hit.display_name.replace(/, United States$/, '');
-      placeMarker = new maplibregl.Marker({ color: '#b3261e' }).setLngLat([lng, lat])
+      placeMarker = new maplibregl.Marker({ color: PICK }).setLngLat([lng, lat])
         .setPopup(new maplibregl.Popup({ offset: 25, closeButton: false }).setText(label)).addTo(map);
       if (id != null) {
         pick(id);
@@ -649,14 +655,17 @@
         map.addLayer({ id: 'fill', type: 'fill', source: 'd', paint: { 'fill-color': fillColor(), 'fill-opacity': 0.9 } });
         map.addLayer({ id: 'line', type: 'line', source: 'd', paint: { 'line-color': '#fff', 'line-width': 0.4 } });
         map.addSource('leg', { type: 'geojson', data: legGeo });
+        map.addLayer({ id: 'legcase', type: 'line', source: 'leg', filter: ['==', ['get', 'chamber'], ''], paint: { 'line-color': '#fff', 'line-width': 3, 'line-opacity': 0.85 } });
         map.addLayer({ id: 'legline', type: 'line', source: 'leg', filter: ['==', ['get', 'chamber'], ''], paint: { 'line-color': '#5b3a8c', 'line-width': 1.3, 'line-dasharray': [3, 2] } });
         map.addLayer({ id: 'sel', type: 'line', source: 'd', filter: ['==', ['get', 'county'], ''], paint: { 'line-color': '#1a1a1a', 'line-width': 1.5 } });
+        map.addLayer({ id: 'legselcase', type: 'line', source: 'leg', filter: ['==', ['get', 'district'], -1], paint: { 'line-color': '#fff', 'line-width': 6 } });
         map.addLayer({ id: 'legsel', type: 'line', source: 'leg', filter: ['==', ['get', 'district'], -1], paint: { 'line-color': '#5b3a8c', 'line-width': 3 } });
         map.addLayer({ id: 'leglabel', type: 'symbol', source: 'leg', filter: ['==', ['get', 'chamber'], ''],
           layout: { 'text-field': ['to-string', ['get', 'district']], 'text-font': ['Open Sans Bold'], 'text-size': 12, 'symbol-placement': 'point' },
           paint: { 'text-color': '#5b3a8c', 'text-halo-color': '#fff', 'text-halo-width': 1.5 } });
         map.addLayer({ id: 'hover', type: 'line', source: 'd', filter: ['==', ['get', 'id'], -1], paint: { 'line-color': '#1a1a1a', 'line-width': 2.5 } });
-        map.addLayer({ id: 'picked', type: 'line', source: 'd', filter: ['==', ['get', 'id'], -1], paint: { 'line-color': '#b3261e', 'line-width': 3 } });
+        map.addLayer({ id: 'pickedcase', type: 'line', source: 'd', filter: ['==', ['get', 'id'], -1], paint: { 'line-color': '#fff', 'line-width': 6 } });
+        map.addLayer({ id: 'picked', type: 'line', source: 'd', filter: ['==', ['get', 'id'], -1], paint: { 'line-color': PICK, 'line-width': 3 } });
         map.on('mousemove', 'fill', e => {
           const p = e.features[0].properties, y = yearEl.value;
           map.getCanvas().style.cursor = 'pointer';
@@ -677,13 +686,13 @@
     function showLegLines() {
       if (!map || !map.getLayer('legline')) return;
       const f = ['==', ['get', 'chamber'], legShowEl.value];
-      map.setFilter('legline', f); map.setFilter('leglabel', f);
+      ['legcase', 'legline', 'leglabel'].forEach(l => map.setFilter(l, f));
     }
 
     function fillColor() {
       const k = ['get', 'rate_' + yearEl.value];
       if (mapModeEl.value === 'chg') {
-        if (yearEl.value === years[0]) return NODATA;
+        if (yearEl.value === years[0]) return BLANK;
         const k0 = ['get', 'rate_' + years[0]];
         return ['case', ['any', ['==', k, null], ['==', k0, null]], NODATA,
           ['step', ['-', k, k0], CHG_COLORS[0], CHG_BREAKS[0], CHG_COLORS[1], CHG_BREAKS[1], CHG_COLORS[2], CHG_BREAKS[2], CHG_COLORS[3], CHG_BREAKS[3], CHG_COLORS[4]]];
@@ -693,6 +702,7 @@
 
     function render() {
       const county = countyEl.value, year = yearEl.value, sector = sectorEl.value, leg = legEl.value, members = legMembers[leg], esc = escEl.value ? +escEl.value : null;
+      [[countyEl, ''], [legEl, ''], [escEl, ''], [sectorEl, ''], [yearEl, years[years.length - 1]]].forEach(([el, d]) => el.closest('.filter').classList.toggle('active', el.value !== d));
       const sel = rows.filter(r => (!county || r.county === county) && (!sector || r.sector === sector) && (!members || members.has(r.id)) && (esc == null || escOf(r.id) === esc));
       const yr = sel.filter(r => r.year === year);
       const { c, g, rate } = agg(yr);
@@ -716,7 +726,7 @@
       if (map && map.getLayer('fill')) {
         map.setPaintProperty('fill', 'fill-color', fillColor());
         const [ch, n] = leg ? leg.split(':') : ['', -1];
-        map.setFilter('legsel', ['all', ['==', ['get', 'chamber'], ch], ['==', ['get', 'district'], +n]]);
+        ['legsel', 'legselcase'].forEach(l => map.setFilter(l, ['all', ['==', ['get', 'chamber'], ch], ['==', ['get', 'district'], +n]]));
         map.setFilter('sel', !county && !members && esc == null ? ['==', ['get', 'id'], -1] : ['all',
           county ? ['==', ['get', 'county'], county] : true,
           esc != null ? ['==', ['get', 'esc'], esc] : true,
@@ -788,7 +798,7 @@
 
     function profile() {
       const el = document.getElementById('profile');
-      if (map && map.getLayer('picked')) map.setFilter('picked', ['==', ['get', 'id'], picked ?? -1]);
+      if (map && map.getLayer('picked')) ['picked', 'pickedcase'].forEach(l => map.setFilter(l, ['==', ['get', 'id'], picked ?? -1]));
       const own = picked == null ? [] : rows.filter(r => r.id === picked);
       if (!own.length) { el.innerHTML = legEl.value && legMembers[legEl.value] ? legSummary(legEl.value) : HINT; return; }
       const byYear = Object.fromEntries(own.map(r => [r.year, r])), info = own[own.length - 1];
@@ -890,7 +900,7 @@
       data.forEach((d, i) => {
         const y = i * row + 2;
         s += `<g data-tip="<b>${d.k}</b><br>${d.v.toFixed(1)}% (${fmt(d.c)} of ${fmt(d.g)} graduates)"><rect x="0" y="${y - 1}" width="${W}" height="${row}" fill="transparent"/>` +
-          `<text x="${L - 6}" y="${y + 10}" text-anchor="end">${d.k}</text><path d="${hBarPath(L, y + 1, sx(d.v) - L, row - 4)}" fill="#86b04a"/>` +
+          `<text x="${L - 6}" y="${y + 10}" text-anchor="end">${d.k}</text><path d="${hBarPath(L, y + 1, sx(d.v) - L, row - 4)}" fill="#B0BF63"/>` +
           `<text x="${sx(d.v) + 4}" y="${y + 10}">${d.v.toFixed(1)}</text></g>`;
       });
       el.innerHTML = data.length ? `<svg height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="Bar chart of completion rate by community type: ${data.map(d => d.k + " " + d.v.toFixed(1) + "%").join(", ")}">${s}</svg>` : '<p class="key">No data for this selection.</p>';
@@ -935,7 +945,7 @@
         const me = r.id === picked, exp = trend ? trend.at(x) : null;
         const tipHtml = `<b>${r.name}</b><br>${r.county} County<br>FAFSA completion: <b>${pct(y)}</b><br>Economically disadvantaged: ${x}%` +
           (exp != null ? `<br>${Math.abs((y - exp) * 100).toFixed(1)} pts ${y >= exp ? 'above' : 'below'} the trend line` : '');
-        s += `<circle data-id="${r.id}" cx="${sx(x)}" cy="${sy(Math.min(1, y))}" r="${me ? 6 : 4}" fill="${r.sector === 'Charter' ? SECTOR_COLORS.Charter : '#3b758c'}" fill-opacity="${me ? 1 : 0.55}" stroke="${me ? '#b3261e' : '#fff'}" stroke-width="${me ? 2.5 : 1}" data-tip="${tipHtml.replace(/"/g, '&quot;')}"/>`;
+        s += `<circle data-id="${r.id}" cx="${sx(x)}" cy="${sy(Math.min(1, y))}" r="${me ? 6 : 4}" fill="${SECTOR_COLORS[r.sector === 'Charter' ? 'Charter' : 'Traditional ISD']}" fill-opacity="${me || r.sector === 'Charter' ? 1 : 0.7}" stroke="${me ? '#1a1a1a' : '#fff'}" stroke-width="${me ? 2.5 : 1}" data-tip="${tipHtml.replace(/"/g, '&quot;')}"/>`;
       });
       if (trend) {
         const y0 = trend.at(0), y1 = trend.at(100);
@@ -945,7 +955,7 @@
       const label = `Scatter plot of ${pts.length} districts: FAFSA completion rate against percent economically disadvantaged.` +
         (trend ? ` Each 10 more points of economically disadvantaged students goes with ${Math.abs(trend.b * 1000).toFixed(1)} points ${trend.b < 0 ? 'lower' : 'higher'} completion on average.` : '');
       el.innerHTML = `<svg height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="${label}">${s}</svg>` +
-        (pts.some(p => p.r.sector === 'Charter') && pts.some(p => p.r.sector !== 'Charter') ? `<div class="key"><i style="background:#3b758c"></i>Traditional ISD<i style="background:${SECTOR_COLORS.Charter}"></i>Charter</div>` : '');
+        (pts.some(p => p.r.sector === 'Charter') && pts.some(p => p.r.sector !== 'Charter') ? `<div class="key"><i style="background:${SECTOR_COLORS['Traditional ISD']}"></i>Traditional ISD<i style="background:${SECTOR_COLORS.Charter}"></i>Charter</div>` : '');
       bindTips(el);
     }
 
